@@ -49,6 +49,8 @@ This project is a **Hybrid RAG (Retrieval-Augmented Generation) chatbot**. A use
 
 ## 🏗️ Architecture
 
+![Architecture](images/Architecture.png)
+
 ```mermaid
 graph TD
     A[User - Browser UI] -->|POST /ask| B[Express Backend - server.js]
