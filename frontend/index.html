@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hybrid RAG Chatbot</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+      color: #222;
+    }
+
+    .box {
+      background-color: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 12px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #222;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: #444;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Hybrid RAG Chatbot</h1>
+
+  <div class="box">
+    <label>Enter your question</label>
+    <textarea id="question" placeholder="Example: What is the company reimbursement policy?"></textarea>
+    <button onclick="askQuestion()">Ask</button>
+  </div>
+
+  <div class="box">
+    <h3>Answer</h3>
+    <pre id="answer">Answer will appear here.</pre>
+  </div>
+
+  <div class="box">
+    <h3>Sources</h3>
+    <pre id="sources">Sources will appear here.</pre>
+  </div>
+
+  <script>
+    async function askQuestion() {
+      const question = document.getElementById("question").value;
+      const answerBox = document.getElementById("answer");
+      const sourcesBox = document.getElementById("sources");
+
+      if (!question.trim()) {
+        answerBox.textContent = "Please enter a question.";
+        sourcesBox.textContent = "";
+        return;
+      }
+
+      answerBox.textContent = "Processing...";
+      sourcesBox.textContent = "";
+
+      try {
+        const response = await fetch("http://localhost:3000/ask", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            question: question
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          answerBox.textContent = data.error || "Request failed.";
+          sourcesBox.textContent = data.details || "";
+          return;
+        }
+
+        answerBox.textContent = data.answer;
+        sourcesBox.textContent = JSON.stringify(data.sources, null, 2);
+      } catch (error) {
+        answerBox.textContent = "Unable to connect to backend.";
+        sourcesBox.textContent = error.message;
+      }
+    }
+  </script>
+</body>
+</html>

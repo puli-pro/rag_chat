@@ -1,0 +1,21 @@
+{
+  "name": "rag-hybrid-chat-application-backend",
+  "version": "1.0.0",
+  "description": "Express backend for the hybrid RAG chat application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js"
+  },
+  "keywords": [],
+  "author": "puli-pro",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@azure/search-documents": "^13.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "openai": "^6.49.0"
+  }
+}
